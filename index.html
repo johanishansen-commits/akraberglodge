@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akraberg Lighthouse Lodge — Vitastova</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1814;
+    --fog: #e8e4dc;
+    --stone: #8a8277;
+    --ocean: #2c3d4f;
+    --light: #f4f1eb;
+    --amber: #c4935a;
+    --white: #faf9f6;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 3rem;
+    background: transparent;
+    transition: background 0.4s, backdrop-filter 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(26,24,20,0.92);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: var(--white);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: rgba(250,249,246,0.75);
+    text-decoration: none;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--amber); }
+
+  /* ─── HERO ─── */
+  #hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    overflow: hidden;
+    background: var(--ocean);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse at 30% 60%, rgba(196,147,90,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(44,61,79,0.8) 0%, transparent 50%),
+      linear-gradient(170deg, #0e1a24 0%, #1e3040 40%, #2c3d4f 70%, #3d5166 100%);
+    animation: heroShift 20s ease-in-out infinite alternate;
+  }
+  @keyframes heroShift {
+    0% { background-position: 0% 0%; }
+    100% { filter: brightness(1.08) hue-rotate(5deg); }
+  }
+  /* Animated lighthouse beam */
+  .beam {
+    position: absolute;
+    top: -10%;
+    right: 22%;
+    width: 2px;
+    height: 140%;
+    background: linear-gradient(to bottom, rgba(196,147,90,0.0), rgba(196,147,90,0.18) 30%, rgba(196,147,90,0.0));
+    transform-origin: top center;
+    animation: rotate 8s linear infinite;
+    filter: blur(3px);
+  }
+  .beam::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -30px;
+    width: 62px; height: 100%;
+    background: linear-gradient(to bottom, transparent, rgba(196,147,90,0.07) 30%, transparent);
+    filter: blur(8px);
+  }
+  @keyframes rotate {
+    0% { transform: rotate(-20deg); opacity: 0.5; }
+    50% { transform: rotate(20deg); opacity: 1; }
+    100% { transform: rotate(-20deg); opacity: 0.5; }
+  }
+  /* Stars */
+  .stars {
+    position: absolute; inset: 0;
+    background-image: 
+      radial-gradient(1px 1px at 15% 12%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 43% 8%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 72% 5%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 88% 18%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 28% 22%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 61% 15%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 5% 35%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 92% 42%, rgba(255,255,255,0.3) 0%, transparent 100%);
+  }
+  /* Ocean wave line */
+  .ocean-line {
+    position: absolute;
+    bottom: 18%;
+    left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent 0%, rgba(196,147,90,0.3) 20%, rgba(196,147,90,0.5) 50%, rgba(196,147,90,0.3) 80%, transparent 100%);
+  }
+  .hero-content {
+    position: relative;
+    padding: 0 3rem 5rem;
+    animation: fadeUp 1.4s ease forwards;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 2.5rem; height: 1px;
+    background: var(--amber);
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.3rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: rgba(250,249,246,0.6);
+    display: block;
+    font-size: 0.65em;
+  }
+  .hero-sub {
+    margin-top: 2rem;
+    color: rgba(250,249,246,0.55);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    max-width: 36ch;
+    line-height: 1.8;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 1rem;
+    margin-top: 2.5rem;
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(196,147,90,0.5);
+    padding-bottom: 0.4rem;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .hero-cta:hover { color: var(--amber); border-color: var(--amber); }
+  .scroll-indicator {
+    position: absolute; right: 3rem; bottom: 5rem;
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: rgba(250,249,246,0.35);
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+    animation: fadeUp 2s ease 0.5s both;
+  }
+  .scroll-line {
+    width: 1px; height: 4rem;
+    background: linear-gradient(to bottom, rgba(196,147,90,0.6), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.6); opacity: 0.4; }
+  }
+
+  /* ─── SECTION SHARED ─── */
+  section { padding: 7rem 3rem; }
+  .section-label {
+    font-size: 0.6rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 2rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::after {
+    content: ''; display: block;
+    width: 2rem; height: 1px; background: var(--amber);
+  }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  p { line-height: 1.85; color: #4a4640; font-size: 0.95rem; }
+
+  /* ─── INTRO STRIP ─── */
+  #intro {
+    background: var(--ink);
+    padding: 5rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  #intro h2 { color: var(--white); }
+  #intro .intro-left .section-label { color: var(--amber); }
+  #intro .intro-left .intro-line {
+    width: 3rem; height: 1px; background: var(--amber); margin: 2.5rem 0;
+  }
+  #intro p { color: rgba(250,249,246,0.6); }
+  .coord-block {
+    text-align: right;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 300;
+    color: rgba(250,249,246,0.08);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .coord-block span {
+    display: block;
+    font-size: 0.65rem;
+    font-family: 'Jost', sans-serif;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(250,249,246,0.25);
+    font-weight: 300;
+    margin-top: 1rem;
+  }
+
+  /* ─── EXPERIENCE ─── */
+  #experience { background: var(--light); }
+  .exp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    border: 1px solid rgba(138,130,119,0.2);
+  }
+  .exp-card {
+    padding: 2.5rem 2rem;
+    border-right: 1px solid rgba(138,130,119,0.2);
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .exp-card:last-child { border-right: none; }
+  .exp-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--amber);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .exp-card:hover::before { transform: scaleX(1); }
+  .exp-card:hover { background: rgba(196,147,90,0.04); }
+  .exp-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem; font-weight: 300;
+    color: rgba(26,24,20,0.06);
+    line-height: 1; margin-bottom: 1rem;
+  }
+  .exp-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem; font-weight: 400;
+    margin-bottom: 0.75rem;
+  }
+  .exp-card p { font-size: 0.85rem; line-height: 1.8; }
+
+  /* ─── LODGE ─── */
+  #lodge {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0;
+    min-height: 80vh;
+  }
+  .lodge-visual {
+    background: linear-gradient(135deg, #1a2a38 0%, #2c3d4f 50%, #1e3040 100%);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 600px;
+  }
+  .lodge-visual-inner {
+    text-align: center;
+    position: relative; z-index: 2;
+  }
+  .price-display {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 8vw, 8rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1;
+  }
+  .price-sub {
+    font-size: 0.65rem; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--amber);
+    margin-top: 0.5rem;
+  }
+  .price-detail {
+    margin-top: 2rem;
+    font-size: 0.75rem; color: rgba(255,255,255,0.35);
+    letter-spacing: 0.1em;
+  }
+  /* Decorative circles */
+  .lodge-visual::before {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border: 1px solid rgba(196,147,90,0.12);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  .lodge-visual::after {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border: 1px solid rgba(196,147,90,0.06);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 4s ease-in-out 1s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%,-50%) scale(1); }
+    50% { transform: translate(-50%,-50%) scale(1.05); }
+  }
+  .lodge-content {
+    padding: 5rem 4rem;
+    display: flex; flex-direction: column; justify-content: center;
+    background: var(--white);
+  }
+  .offer-list { margin: 2.5rem 0; list-style: none; }
+  .offer-list li {
+    padding: 1.2rem 0;
+    border-bottom: 1px solid rgba(138,130,119,0.15);
+    font-size: 0.88rem; line-height: 1.7;
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .offer-list li::before {
+    content: '—'; color: var(--amber);
+    flex-shrink: 0; margin-top: 0.05rem;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    background: var(--ink); color: var(--white);
+    padding: 1rem 2rem;
+    text-decoration: none;
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    transition: background 0.3s;
+    align-self: flex-start;
+  }
+  .btn:hover { background: var(--ocean); }
+  .btn-outline {
+    background: transparent; color: var(--ink);
+    border: 1px solid rgba(26,24,20,0.3);
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--white); }
+
+  /* ─── WILDLIFE ─── */
+  #wildlife {
+    background: var(--ink);
+    padding: 7rem 3rem;
+  }
+  #wildlife .section-label { color: var(--amber); }
+  #wildlife h2 { color: var(--white); max-width: 20ch; }
+  #wildlife > .wildlife-intro { color: rgba(250,249,246,0.55); max-width: 50ch; margin-bottom: 4rem; font-size: 0.95rem; line-height: 1.85; }
+  .wildlife-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+    background: rgba(138,130,119,0.2);
+    margin-top: 4rem;
+  }
+  .wildlife-item {
+    background: var(--ink);
+    padding: 2rem 1.5rem;
+    transition: background 0.3s;
+  }
+  .wildlife-item:hover { background: rgba(44,61,79,0.8); }
+  .wildlife-icon {
+    font-size: 1.5rem; margin-bottom: 1rem;
+    display: block;
+  }
+  .wildlife-item h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 400;
+    color: var(--white); margin-bottom: 0.5rem;
+  }
+  .wildlife-item p { font-size: 0.8rem; color: rgba(250,249,246,0.4); line-height: 1.7; }
+
+  /* ─── ABOUT ─── */
+  #about {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+    align-items: start;
+    background: var(--light);
+    padding: 7rem 3rem;
+  }
+  .about-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--ink);
+    border-left: 2px solid var(--amber);
+    padding-left: 2rem;
+    margin: 2rem 0;
+  }
+  .hosts {
+    display: flex; flex-direction: column; gap: 2rem;
+    margin-top: 2rem;
+  }
+  .host {
+    padding: 1.5rem;
+    background: var(--white);
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .host:hover { border-color: var(--amber); }
+  .host-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+  .host p { font-size: 0.85rem; }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: var(--ocean);
+    padding: 7rem 3rem;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  #contact::before {
+    content: 'VITASTOVA';
+    position: absolute;
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(6rem, 18vw, 18rem);
+    font-weight: 300;
+    color: rgba(255,255,255,0.025);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: 0.05em;
+  }
+  #contact .section-label { color: var(--amber); justify-content: center; }
+  #contact .section-label::after { display: none; }
+  #contact .section-label::before { content: ''; display: block; width: 2rem; height: 1px; background: var(--amber); }
+  #contact h2 {
+    color: var(--white);
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    margin: 0 auto 1.5rem;
+    max-width: 20ch;
+  }
+  #contact > p {
+    color: rgba(250,249,246,0.5); max-width: 50ch; margin: 0 auto 3rem;
+    font-size: 0.9rem; line-height: 1.85;
+  }
+  .contact-email {
+    display: inline-block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    color: var(--white);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(196,147,90,0.4);
+    padding-bottom: 0.3rem;
+    transition: color 0.3s, border-color 0.3s;
+    position: relative; z-index: 1;
+  }
+  .contact-email:hover { color: var(--amber); border-color: var(--amber); }
+  .contact-or {
+    display: block; margin: 2rem auto;
+    font-size: 0.65rem; letter-spacing: 0.25em;
+    color: rgba(250,249,246,0.25); text-transform: uppercase;
+  }
+  .ig-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    color: rgba(250,249,246,0.5);
+    text-decoration: none;
+    font-size: 0.75rem; letter-spacing: 0.15em;
+    transition: color 0.3s;
+    position: relative; z-index: 1;
+  }
+  .ig-link:hover { color: var(--amber); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    padding: 2.5rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-weight: 300;
+    color: rgba(250,249,246,0.4);
+    letter-spacing: 0.1em;
+  }
+  .footer-copy {
+    font-size: 0.65rem; letter-spacing: 0.15em;
+    color: rgba(250,249,246,0.2); text-transform: uppercase;
+  }
+
+  /* ─── INTERSECTION ANIMATIONS ─── */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    #intro { grid-template-columns: 1fr; gap: 2rem; }
+    .coord-block { text-align: left; font-size: 3rem; }
+    .exp-grid { grid-template-columns: 1fr; }
+    .exp-card { border-right: none; border-bottom: 1px solid rgba(138,130,119,0.2); }
+    #lodge { grid-template-columns: 1fr; }
+    .lodge-visual { min-height: 350px; }
+    .lodge-content { padding: 3rem 1.5rem; }
+    .wildlife-grid { grid-template-columns: 1fr 1fr; }
+    #about { grid-template-columns: 1fr; gap: 3rem; }
+    #contact { padding: 5rem 1.5rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+    .hero-content { padding: 0 1.5rem 4rem; }
+    .scroll-indicator { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">Akraberg · Vitastova</a>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#lodge">The Lodge</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="stars"></div>
+  <div class="beam"></div>
+  <div class="ocean-line"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Faroe Islands — Suðuroy</div>
+    <h1 class="hero-title">
+      Akraberg<br>Lighthouse Lodge
+      <em>Vitastova</em>
+    </h1>
+    <p class="hero-sub">A home at the edge of the Atlantic. Built in 1909 at the southernmost point of the Faroe Islands.</p>
+    <a href="#experience" class="hero-cta">Discover the place →</a>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ─── INTRO ─── -->
+<section id="intro">
+  <div class="intro-left">
+    <div class="section-label">The Lodge</div>
+    <h2 style="color:var(--white)">Not a retreat.<br>A place to <em style="font-style:italic; color:rgba(250,249,246,0.5)">inhabit.</em></h2>
+    <div class="intro-line"></div>
+    <p>Vitastova is not a conventional retreat or luxury lodge. It stands beside the still-operational Akraberg Lighthouse, overlooking an almost uninterrupted panorama of ocean and sky. We took over the house in 2021 with one vision: to create a place where guests truly inhabit this landscape — its light, weather, silence, and scale — rather than merely pass through it.</p>
+    <p style="margin-top:1rem">For those who seek nature and a slower pace of life, Vitastova offers something quieter and rarer: space, weather, wildlife, history, and depth.</p>
+  </div>
+  <div class="reveal">
+    <div class="coord-block">
+      61°23′<br>N
+      <span>Akraberg, Suðuroy · Faroe Islands</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EXPERIENCE ─── -->
+<section id="experience">
+  <div class="section-label reveal">Experience</div>
+  <h2 class="reveal reveal-delay-1">Living with<br>the Elements</h2>
+  <p class="reveal reveal-delay-2" style="max-width:55ch">Akraberg is shaped by the North Atlantic. Weather moves quickly, light shifts constantly, and the boundary between sea and sky is never still.</p>
+
+  <div class="exp-grid">
+    <div class="exp-card reveal">
+      <div class="exp-number">01</div>
+      <h3>Weather & Sky</h3>
+      <p>From the shelter of Vitastova, guests experience storms, drifting fog, long twilight, and deep darkness. On clear nights the Milky Way crosses the sky, and in winter the aurora may dance above the ocean.</p>
+    </div>
+    <div class="exp-card reveal reveal-delay-1">
+      <div class="exp-number">02</div>
+      <h3>Suðuroy's Nature</h3>
+      <p>Dramatic cliffs plunge into the sea, skerries rise from deep water, and wide moorlands stretch beneath open skies. The island's layered basalt geology tells a story of millions of years of volcanic eruptions and ice ages.</p>
+    </div>
+    <div class="exp-card reveal reveal-delay-2">
+      <div class="exp-number">03</div>
+      <h3>Culture & Legend</h3>
+      <p>Faroese language, song, and tradition remain part of everyday life, from chain dances in nearby Sumba to enduring ties between land and sea. Akraberg also carries traces of the Second World War in its landscape.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WILDLIFE ─── -->
+<section id="wildlife">
+  <div class="section-label reveal">Wildlife</div>
+  <h2 class="reveal reveal-delay-1">One of the richest<br>headlands in the Faroes</h2>
+  <p class="wildlife-intro reveal reveal-delay-2">Akraberg is one of the most biodiverse areas in the Faroe Islands. More than 100 species of birds have been recorded in and around the headland. From Vitastova's cliff-top location, much of this activity is visible directly from inside the house.</p>
+  
+  <div class="wildlife-grid">
+    <div class="wildlife-item reveal">
+      <span class="wildlife-icon">🐦</span>
+      <h4>Puffins & Gannets</h4>
+      <p>Nesting and feeding on the surrounding sea cliffs, visible from the lodge windows.</p>
+    </div>
+    <div class="wildlife-item reveal reveal-delay-1">
+      <span class="wildlife-icon">🦅</span>
+      <h4>100+ Bird Species</h4>
+      <p>Resident and migratory species riding Atlantic winds year-round.</p>
+    </div>
+    <div class="wildlife-item reveal reveal-delay-2">
+      <span class="wildlife-icon">🦭</span>
+      <h4>Marine Mammals</h4>
+      <p>Seals are part of the surrounding ecosystem. On rare occasions, orcas pass by.</p>
+    </div>
+    <div class="wildlife-item reveal reveal-delay-3">
+      <span class="wildlife-icon">🌌</span>
+      <h4>Dark Skies</h4>
+      <p>Minimal light pollution for star-filled nights and, in winter, the northern lights.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LODGE ─── -->
+<section id="lodge" style="padding:0">
+  <div class="lodge-visual">
+    <div class="lodge-visual-inner">
+      <div class="price-display">1900</div>
+      <div class="price-sub">DKK · Per Person</div>
+      <div class="price-detail">Contact us for group rates & availability</div>
+    </div>
+  </div>
+  <div class="lodge-content">
+    <div class="section-label reveal">The Lodge</div>
+    <h2 class="reveal reveal-delay-1">A Place for<br>Small Groups</h2>
+    <p class="reveal reveal-delay-2">Vitastova welcomes artists, musicians, writers, researchers, hikers, photographers, and retreat groups who seek connection and shared experience. The house offers communal areas for cooking and gathering, as well as quiet spaces for solitude.</p>
+
+    <ul class="offer-list reveal reveal-delay-3">
+      <li>Exclusive rental of the entire house — privacy and immersion for small groups or retreats</li>
+      <li>Shared stay with hosts present, experiencing Vitastova as a lived-in place with local knowledge</li>
+      <li>Authentic Faroese dining centred on local ingredients, seasonal rhythms, and traditional gathering</li>
+    </ul>
+
+    <p class="reveal" style="font-size:0.82rem; color:#6a6560; margin-bottom:2rem">Restored with care using historic photographs and original details — the character of the lighthouse master's house preserved for contemporary use.</p>
+    <a href="#contact" class="btn reveal">Enquire about a stay</a>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div>
+    <div class="section-label reveal">About</div>
+    <h2 class="reveal reveal-delay-1">Your hosts:<br>Joost & Johan</h2>
+    <blockquote class="about-quote reveal reveal-delay-2">
+      "We believe that certain places should be experienced slowly, thoughtfully, and with care."
+    </blockquote>
+    <p class="reveal reveal-delay-3">We share a deep appreciation for nature, culture, and unspoilt, tranquil environments. Vitastova grew from that belief — and from a long-held vision to make this extraordinary place available to those who seek it.</p>
+    <p style="margin-top:1rem" class="reveal">Our approach is grounded in respect: for the building, the surrounding landscape, ecosystems, and the local community. We believe preservation, sustainability, and hospitality belong together.</p>
+  </div>
+  <div>
+    <div class="hosts">
+      <div class="host reveal">
+        <div class="host-name">Joost</div>
+        <p>A classical musician who finds respite in Akraberg from big-city engagements. Vitastova is the counterpoint to concert halls.</p>
+      </div>
+      <div class="host reveal reveal-delay-1">
+        <div class="host-name">Johan</div>
+        <p>Works at the University of the Faroe Islands, where Faroese language and culture are preserved and developed. Deeply rooted in this land.</p>
+      </div>
+    </div>
+    <div style="margin-top:2.5rem; padding:2rem; border:1px solid rgba(138,130,119,0.2);" class="reveal reveal-delay-2">
+      <div style="font-size:0.6rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--amber); margin-bottom:0.75rem">Sustainability</div>
+      <p style="font-size:0.85rem">We have focused on making the house as energy-conscious as possible, reducing environmental impact without compromising comfort — honouring both the past and the future of this remarkable place.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="section-label">Be our guest</div>
+  <h2 class="reveal">Vitastova welcomes guests who seek presence, depth, and connection</h2>
+  <p class="reveal reveal-delay-1">Write to us to enquire about availability, discuss what kind of stay you're looking for, or simply to learn more about this place at the edge of the North Atlantic.</p>
+  <a href="mailto:vitastova@outlook.com" class="contact-email reveal reveal-delay-2">vitastova@outlook.com</a>
+  <span class="contact-or reveal">or find us on</span>
+  <a href="https://www.instagram.com/akraberg_lighthouse_lodge/" class="ig-link reveal reveal-delay-1" target="_blank">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    @akraberg_lighthouse_lodge
+  </a>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-logo">Akraberg Lighthouse Lodge — Vitastova</div>
+  <div class="footer-copy">© 2026 Akraberg Lodge · Suðuroy, Faroe Islands</div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
